@@ -386,21 +386,23 @@
             gap: 2rem 1.5rem;
         }
 
+        /* Each item is a small card, like the Selected Work gallery */
         .shelf-item {
             display: flex;
             flex-direction: column;
-            gap: 0.8rem;
+            background-color: var(--card-surface);
+            border-radius: 14px;
+            overflow: hidden;
+            transition: transform 0.2s;
         }
+        .shelf-item:hover { transform: translateY(-3px); }
 
         .shelf-cover {
             width: 100%;
             aspect-ratio: 2/3; /* Book ratio (vertical) */
-            background-color: var(--card-bg);
-            border-radius: 6px;
-            border: 1px solid var(--border-color);
+            background-color: var(--card-surface);
             overflow: hidden;
             position: relative;
-            transition: transform 0.2s;
         }
 
         /* Square ratio for tools */
@@ -409,14 +411,14 @@
         /* Landscape ratio for articles, videos, games */
         .shelf-cover.landscape { aspect-ratio: 16/9; }
 
-        .shelf-cover:hover { transform: translateY(-3px); }
-
         .shelf-cover img {
             width: 100%;
             height: 100%;
             object-fit: cover;
             opacity: 0.95;
         }
+
+        .shelf-info { padding: 0.75rem 0.9rem 0.9rem; }
 
         .shelf-info h4 {
             font-size: 0.9rem;

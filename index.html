@@ -258,6 +258,19 @@
             opacity: 0.9;
         }
 
+        /* Text cover for cards without a screenshot */
+        .gallery-cover {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            text-align: center;
+            font-size: 1.3rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            color: var(--text-secondary);
+        }
+
         .gallery-content {
             padding: 1.2rem;
             flex-grow: 1;
@@ -474,7 +487,8 @@
         @media (max-width: 600px) {
             .cta-container { flex-direction: column; align-items: stretch; gap: 1rem; }
             .btn { text-align: center; }
-            .nav-links { gap: 1rem; font-size: 0.9rem; }
+            .nav-links { gap: 0.4rem 1rem; font-size: 0.9rem; flex-wrap: wrap; }
+            .nav-links button { white-space: nowrap; }
             .shelf-grid { grid-template-columns: repeat(2, 1fr); }
             .modal-content { padding: 1.5rem; }
             .gallery-grid { grid-template-columns: 1fr; }
@@ -495,6 +509,7 @@
                 <button onclick="router('home')" id="nav-home" class="active">Home</button>
                 <button onclick="router('journey')" id="nav-journey">Journey</button>
                 <button onclick="router('shipped')" id="nav-shipped">Selected Work</button>
+                <button onclick="router('projects')" id="nav-projects">Side Projects</button>
                 <button onclick="router('inputs')" id="nav-inputs">Inputs</button>
             </div>
         </nav>
@@ -507,7 +522,7 @@
         </h1>
         <div style="margin-top: 2rem;">
             <p>
-                Hi, I'm Antonio. I'm currently <strong>Product Lead at Celonis</strong>. I have extensive experience navigating both B2B and B2C landscapes, helping scale companies like <strong>Typeform</strong>, <strong>Eventbrite</strong>, and <strong>Liferay</strong>.
+                Hi, I'm Antonio. I'm currently <strong>Principal Product Manager at Celonis</strong>, working on <strong>Agent Systems</strong>. I have extensive experience navigating both B2B and B2C landscapes, helping scale companies like <strong>Typeform</strong>, <strong>Eventbrite</strong>, and <strong>Liferay</strong>.
             </p>
             <p>
                 My journey has been hands-on from the start. I've built products from every seat at the table: as a Software Engineer, Engineering Manager, or Founder. I thrive in ambiguity and love simplifying complex technical challenges.
@@ -537,13 +552,16 @@
             </p>
 
             <p>
-              Later, at Typeform, I focused on <strong>helping customers realize value from their data</strong>, 
-              leading the Insights &amp; Analytics pillar to turn responses into 
-              <strong>clear, actionable insights</strong>. Today at Celonis, I lead 
-              <strong>ecosystem and third-party product teams</strong>, defining 
-              <strong>platform strategy</strong> and enabling developers and partners through 
-              <strong>APIs, the Marketplace, and extensibility tools</strong> that build on the 
-              Process Intelligence Platform.
+              Later, at Typeform, I focused on <strong>helping customers realize value from their data</strong>,
+              leading the Insights &amp; Analytics pillar to turn responses into
+              <strong>clear, actionable insights</strong>. At Celonis, I first led
+              <strong>ecosystem and third-party product teams</strong>, defining
+              <strong>platform strategy</strong> and enabling developers and partners through
+              <strong>APIs, the Marketplace, and extensibility tools</strong>. Today, as a
+              <strong>Principal Product Manager in Agent Systems</strong>, I built
+              <strong>Celonis Apollo</strong>, the AI harness of the Celonis Enterprise AI Platform, and now
+              focus on <strong>Knowledge Systems</strong>: making <strong>unstructured data</strong> usable
+              by agents and giving them <strong>memory</strong>.
             </p>
 
             <p>
@@ -572,6 +590,26 @@
                 <img src="images/logo_celonis.png" alt="Celonis"> Celonis
             </div>
             <div class="gallery-grid">
+                <!-- Apollo -->
+                <div class="gallery-card">
+                    <div class="gallery-image gallery-cover">Celonis Apollo</div>
+                    <div class="gallery-content">
+                        <h3>Celonis Apollo</h3>
+                        <p>The AI harness of the Celonis Enterprise AI Platform. Ask in natural language to build context models, analyze processes, and redesign workflows.</p>
+                        <a href="https://www.celonis.com/news/press/celonis-unveils-enterprise-ai-platform-for-reinventing-business-operations" target="_blank" class="gallery-link">Read Announcement ↗</a>
+                    </div>
+                </div>
+
+                <!-- Free Plan -->
+                <div class="gallery-card">
+                    <div class="gallery-image gallery-cover">Free Plan</div>
+                    <div class="gallery-content">
+                        <h3>Free Plan</h3>
+                        <p>Lets anyone sign up and try Celonis on their own, no sales call needed.</p>
+                        <a href="https://www.celonis.com/solutions/free-plan/" target="_blank" class="gallery-link">Try It ↗</a>
+                    </div>
+                </div>
+
                 <!-- Intelligence API -->
                 <div class="gallery-card">
                     <div class="gallery-image">
@@ -752,6 +790,45 @@
 
     </main>
 
+    <!-- === PAGE: SIDE PROJECTS === -->
+    <main id="projects" class="page-section">
+        <div class="narrative-text" style="margin-bottom: 4rem;">
+            <p>Things I build on my own time, mostly to scratch an itch and learn something new along the way.</p>
+        </div>
+
+        <div class="gallery-grid">
+            <!-- Piopio -->
+            <div class="gallery-card">
+                <div class="gallery-image gallery-cover">Piopio</div>
+                <div class="gallery-content">
+                    <h3>Piopio</h3>
+                    <p>A native Mac app for AI agents: build software, keep conversations in projects, and keep personal agents running on your Mac.</p>
+                    <a href="https://github.com/antonioaragues/piopio" target="_blank" class="gallery-link">View on GitHub ↗</a>
+                </div>
+            </div>
+
+            <!-- cerocero -->
+            <div class="gallery-card">
+                <div class="gallery-image gallery-cover">cerocero</div>
+                <div class="gallery-content">
+                    <h3>cerocero</h3>
+                    <p>A finite, verified news front page in Spanish. It separates confirmed facts from attributed claims, and every claim links to its source.</p>
+                    <a href="https://github.com/antonioaragues/cerocero" target="_blank" class="gallery-link">View on GitHub ↗</a>
+                </div>
+            </div>
+
+            <!-- eMule pHoeniX -->
+            <div class="gallery-card">
+                <div class="gallery-image gallery-cover">eMule pHoeniX</div>
+                <div class="gallery-content">
+                    <h3>eMule pHoeniX</h3>
+                    <p>My mod of the eMule 0.45b file-sharing client, from years ago. Discontinued in December 2005.</p>
+                    <a href="https://github.com/antonioaragues/eMule-pHoeniX" target="_blank" class="gallery-link">View on GitHub ↗</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
     <!-- === PAGE: INPUTS (EXPANDED) === -->
     <main id="inputs" class="page-section">
         <div class="narrative-text my-things-intro">
@@ -831,6 +908,36 @@
                     <div class="shelf-info">
                         <h4>GitHub</h4>
                         <span>Version Control</span>
+                    </div>
+                </div>
+
+                <div class="shelf-item">
+                    <div class="shelf-cover square">
+                        <img src="images/inputs/tools/home_assistant.png" alt="Home Assistant Icon">
+                    </div>
+                    <div class="shelf-info">
+                        <h4>Home Assistant</h4>
+                        <span>Home Automation</span>
+                    </div>
+                </div>
+
+                <div class="shelf-item">
+                    <div class="shelf-cover square">
+                        <img src="images/inputs/tools/proxmox.png" alt="Proxmox Icon">
+                    </div>
+                    <div class="shelf-info">
+                        <h4>Proxmox</h4>
+                        <span>Virtualization</span>
+                    </div>
+                </div>
+
+                <div class="shelf-item">
+                    <div class="shelf-cover square">
+                        <img src="images/inputs/tools/google_workspace.png" alt="Google Workspace Icon">
+                    </div>
+                    <div class="shelf-info">
+                        <h4>Google Workspace</h4>
+                        <span>Productivity Suite</span>
                     </div>
                 </div>
             </div>

@@ -16,6 +16,7 @@
             --accent: #000000;
             --link-hover: #444444;
             --card-bg: #f9f9f9; 
+            --card-surface: #f4f4f5;
             --border-color: rgba(0,0,0,0.06);
             --font-stack: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
             --max-width: 960px; /* Wider container for grid */
@@ -30,6 +31,7 @@
             --accent: #ffffff;
             --link-hover: #cccccc;
             --card-bg: #1c1c1c;
+            --card-surface: #1c1c1c;
             --border-color: rgba(255,255,255,0.1);
         }
 
@@ -203,6 +205,28 @@
             border-color: var(--text-primary);
         }
 
+        /* --- "NOW" PILL (HOME) --- */
+        .now-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 0.5rem;
+            padding: 8px 16px 8px 12px;
+            border-radius: 999px;
+            background: var(--card-bg);
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+        .now-pill::before {
+            content: "";
+            flex: none;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #34c759;
+        }
+        .now-pill strong { color: var(--text-primary); font-weight: 600; }
+
         /* --- NEW PRODUCT GALLERY GRID --- */
         /* Grouped headers */
         .company-section {
@@ -230,25 +254,21 @@
         }
 
         .gallery-card {
-            background-color: var(--bg-color);
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
+            background-color: var(--card-surface);
+            border-radius: 16px;
             overflow: hidden;
-            transition: transform 0.2s, box-shadow 0.2s;
+            transition: transform 0.2s;
             display: flex;
             flex-direction: column;
         }
         .gallery-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
-            border-color: var(--text-secondary);
+            transform: translateY(-3px);
         }
 
         .gallery-image {
             width: 100%;
             height: 160px;
-            background-color: var(--card-bg);
-            border-bottom: 1px solid var(--border-color);
+            background: linear-gradient(135deg, color-mix(in srgb, var(--card-surface) 94%, var(--text-primary) 6%), var(--card-surface));
             position: relative;
         }
         .gallery-image img {
@@ -489,6 +509,7 @@
             .btn { text-align: center; }
             .nav-links { gap: 0.4rem 1rem; font-size: 0.9rem; flex-wrap: wrap; }
             .nav-links button { white-space: nowrap; }
+            .now-pill { border-radius: 16px; }
             .shelf-grid { grid-template-columns: repeat(2, 1fr); }
             .modal-content { padding: 1.5rem; }
             .gallery-grid { grid-template-columns: 1fr; }
@@ -527,6 +548,9 @@
             <p>
                 My journey has been hands-on from the start. I've built products from every seat at the table: as a Software Engineer, Engineering Manager, or Founder. I thrive in ambiguity and love simplifying complex technical challenges.
             </p>
+            <div class="now-pill">
+                <span>Now: building <strong>Knowledge Systems</strong> at Celonis, after shipping <strong>Celonis Apollo</strong></span>
+            </div>
         </div>
     </main>
 

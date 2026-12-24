@@ -543,8 +543,18 @@
         @media (max-width: 600px) {
             .cta-container { flex-direction: column; align-items: stretch; gap: 1rem; }
             .btn { text-align: center; }
-            .nav-links { gap: 0.4rem 1rem; font-size: 0.9rem; flex-wrap: wrap; }
-            .nav-links button { white-space: nowrap; }
+            .container { padding: 1.5rem 1.5rem 3.5rem; }
+            header { padding: 1rem 0 2.5rem; }
+            nav { flex-direction: column; align-items: stretch; gap: 0.5rem; }
+            .logo { align-self: flex-start; }
+            /* Shorter labels so the whole menu fits on one line */
+            .nav-links { justify-content: space-between; gap: 0.25rem; max-width: 24rem; }
+            .nav-links button { white-space: nowrap; font-size: 0.95rem; padding: 0.6rem 0; }
+            .nav-long { display: none; }
+            /* Links and theme toggle on the first row, copyright below */
+            footer { flex-direction: column-reverse; align-items: stretch; gap: 0.5rem; padding: 1rem 1.5rem 2rem; }
+            .social-links a, .social-links button { white-space: nowrap; font-size: 0.95rem; line-height: 1.6; padding: 0.6rem 0; }
+            .social-links .theme-toggle { margin-left: auto; padding: 0.6rem; margin-right: -0.6rem; font-size: 1.1rem; }
             .now-pill { border-radius: 16px; }
             /* Anchor the description to the whole pill so it never leaves the screen */
             .now-pill { position: relative; }
@@ -570,8 +580,8 @@
             <div class="nav-links">
                 <button onclick="router('home')" id="nav-home" class="active">Home</button>
                 <button onclick="router('journey')" id="nav-journey">Journey</button>
-                <button onclick="router('shipped')" id="nav-shipped">Selected Work</button>
-                <button onclick="router('projects')" id="nav-projects">Side Projects</button>
+                <button onclick="router('shipped')" id="nav-shipped"><span class="nav-long">Selected </span>Work</button>
+                <button onclick="router('projects')" id="nav-projects"><span class="nav-long">Side </span>Projects</button>
                 <button onclick="router('inputs')" id="nav-inputs">Inputs</button>
             </div>
         </nav>
